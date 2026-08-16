@@ -1,0 +1,66 @@
+
+A Python web scraper that extracts Amazon product details and prices and stores the data in a CSV file for price tracking and analysis.
+
+# 🛒 Amazon Web Scraper
+
+## 1. Project Title / Headline
+
+### 🛍️ Amazon Web Scraper: Product Price Tracking Using Python
+
+A Python-based web scraping project designed to extract Amazon product information and store the collected data for price tracking and analysis.
+
+---
+
+## 2. Short Description / Purpose
+
+The Amazon Web Scraper is a Python project that automatically collects product information from Amazon web pages.
+
+The project extracts important details such as:
+
+- 🏷️ Product Title
+- 💰 Product Price
+- 📅 Date of Data Collection
+
+The extracted data is stored in a CSV file, allowing users to track and analyze product prices over time.
+
+---
+
+## 3. Tech Stack
+
+The project was built using the following technologies:
+
+- 🐍 **Python** – Main programming language
+- 🌐 **Requests** – Used to send HTTP requests to web pages
+- 🥣 **BeautifulSoup** – Used for HTML parsing and web scraping
+- 🐼 **Pandas** – Used for data handling and analysis
+- 📄 **CSV** – Used to store the scraped product data
+
+---
+
+## 4. Project Features
+
+- Extracts Amazon product details automatically
+- Collects product title and price
+- Records the date of data collection
+- Stores scraped data in a CSV file
+- Can be used for product price tracking
+- Simple and beginner-friendly Python project
+
+---
+
+## 5. Project Workflow
+
+```text
+Amazon Product URL
+        ↓
+Send Request Using Python
+        ↓
+Extract HTML Content
+        ↓
+Parse Data Using BeautifulSoup
+        ↓
+Extract Product Title and Price
+        ↓
+Store Data in CSV File
+        ↓
+Analyze and Track Price Changes
