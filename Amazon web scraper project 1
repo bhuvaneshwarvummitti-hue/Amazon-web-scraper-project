@@ -1,0 +1,355 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "8467aec4-f601-44f3-b2d4-5ca5bb286cb5",
+   "metadata": {},
+   "source": [
+    "# Amazon web scraper project"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "5a525c12-5478-44e2-82a7-07e3c64bbf33",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# import libraries\n",
+    "\n",
+    "from bs4 import BeautifulSoup\n",
+    "import requests\n",
+    "import time\n",
+    "import datetime\n",
+    "\n",
+    "import smtplib\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 36,
+   "id": "3af21085-ab10-44d8-85d1-5bd650ee9d93",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "WarriorWorld Men’s Printed T-Shirt- Soft & Breathable Casual Tee -Graphic Printed Design\n",
+      "384\n"
+     ]
+    }
+   ],
+   "source": [
+    "# connect to website\n",
+    "URL = 'https://www.amazon.in/gp/aw/d/B0FLQDDHFF/?_encoding=UTF8&pd_rd_plhdr=t&aaxitk=2455e09ba3b2de296e1f0a910e603ab1&hsa_cr_id=0&qid=1786679088&sr=1-1-e0fa1fdd-d857-4087-adda-5bd576b25987&i=aps&aref=IdDYByj05T&ref_=sbx_s_sparkle_sbtcd_asin_0_img&pd_rd_w=teOHs&content-id=amzn1.sym.c0c4f4ed-4ecc-4626-b0b0-d428311a6244%3Aamzn1.sym.c0c4f4ed-4ecc-4626-b0b0-d428311a6244&pf_rd_p=c0c4f4ed-4ecc-4626-b0b0-d428311a6244&pf_rd_r=N9ASCZG2WJRPPXHZTY6G&pd_rd_wg=cRLBF&pd_rd_r=801d422a-f8f0-43b0-8f33-feff5be1840d&th=1&psc=1'\n",
+    "\n",
+    "headers = {\"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36\", \"Accept-Encoding\":\"gzip, deflate\", \"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\", \"DNT\":\"1\",\"Connection\":\"close\", \"Upgrade-Insecure-Requests\":\"1\"}\n",
+    "\n",
+    "page = requests.get(URL, headers=headers)\n",
+    "\n",
+    "soup1 = BeautifulSoup(page.content,\"html.parser\")\n",
+    "\n",
+    "title = soup2.find(id='productTitle').get_text(strip=True)\n",
+    "\n",
+    "price = soup2.find(\"span\", class_=\"a-price-whole\")\n",
+    "\n",
+    "if price:\n",
+    "    price = price.get_text(strip=True)\n",
+    "else:\n",
+    "    price = \"Price not found\"\n",
+    "\n",
+    "print(title)\n",
+    "print(price)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "id": "90a1f7b7-2e8b-474d-b98a-3c7cae618e79",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "WarriorWorld Men’s Printed T-Shirt- Soft & Breathable Casual Tee -Graphic Printed Design\n",
+      "384\n"
+     ]
+    },
+    {
+     "data": {
+      "text/plain": [
+       "str"
+      ]
+     },
+     "execution_count": 37,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "price = price.strip()\n",
+    "title = title.strip()\n",
+    "\n",
+    "print(title)\n",
+    "print(price)\n",
+    "type(price)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1b7bb700-3d93-4bc7-b685-8f26715a9398",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import datetime\n",
+    "\n",
+    "today = datetime.date.today()\n",
+    "\n",
+    "print(today)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "da8b8c30-0162-4412-90bc-31e8121aea61",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "import csv\n",
+    "\n",
+    "header = ['Title', 'Price', 'Date']\n",
+    "data = [title, price, today]\n",
+    "\n",
+    "#with open('AmazonWebScraperDataset_new.csv', 'w', newline='', encoding='UTF8') as f:\n",
+    "    #writer = csv.writer(f)\n",
+    "    #writer.writerow(header)\n",
+    "    #writer.writerow(data)\n",
+    "\n",
+    "print(\"CSV file created successfully!\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2967cb38-2717-4428-981a-2f4b350a8275",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(r'C:\\Users\\BHUVANESWAR\\AmazonWebScraperDataset_new.csv')\n",
+    "\n",
+    "print(df)\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "812a03ab-6a76-401e-8988-806fdf1dda28",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "#Now we are appending data to the csv\n",
+    "\n",
+    "with open('AmazonWebScraperDataset_new.csv', 'a+', newline='', encoding='UTF8') as f:\n",
+    "    writer = csv.writer(f)\n",
+    "    writer.writerow(data)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 77,
+   "id": "d2c21c12-cb3e-4475-9d14-8a8a1071cde6",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def check_price():\n",
+    "\n",
+    "    URL = 'https://www.amazon.in/gp/aw/d/B0FLQDDHFF/?_encoding=UTF8&pd_rd_plhdr=t&aaxitk=2455e09ba3b2de296e1f0a910e603ab1&hsa_cr_id=0&qid=1786679088&sr=1-1-e0fa1fdd-d857-4087-adda-5bd576b25987&i=aps&aref=IdDYByj05T&ref_=sbx_s_sparkle_sbtcd_asin_0_img&pd_rd_w=teOHs&content-id=amzn1.sym.c0c4f4ed-4ecc-4626-b0b0-d428311a6244%3Aamzn1.sym.c0c4f4ed-4ecc-4626-b0b0-d428311a6244&pf_rd_p=c0c4f4ed-4ecc-4626-b0b0-d428311a6244&pf_rd_r=N9ASCZG2WJRPPXHZTY6G&pd_rd_wg=cRLBF&pd_rd_r=801d422a-f8f0-43b0-8f33-feff5be1840d&th=1&psc=1'\n",
+    "\n",
+    "    headers = {\n",
+    "        \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36\"\n",
+    "    }\n",
+    "\n",
+    "    page = requests.get(URL, headers=headers)\n",
+    "\n",
+    "    soup1 = BeautifulSoup(page.content, \"html.parser\")\n",
+    "\n",
+    "    title_element = soup1.find(id='productTitle')\n",
+    "\n",
+    "    if title_element:\n",
+    "        title = title_element.get_text(strip=True)\n",
+    "    else:\n",
+    "        title = \"Title not found\"\n",
+    "\n",
+    "    price_element = soup1.find(\"span\", class_=\"a-price-whole\")\n",
+    "\n",
+    "    if price_element:\n",
+    "        price = price_element.get_text(strip=True)\n",
+    "    else:\n",
+    "        price = \"Price not found\"\n",
+    "\n",
+    "    import datetime\n",
+    "    today = datetime.date.today()\n",
+    "\n",
+    "    import csv\n",
+    "\n",
+    "    header = ['Title', 'Price', 'Date']\n",
+    "    data = [title, price, today]\n",
+    "\n",
+    "    with open('AmazonWebScraperDataset_new.csv', 'a', newline='', encoding='UTF8') as f:\n",
+    "        writer = csv.writer(f)\n",
+    "        writer.writerow(data)\n",
+    "\n",
+    "    if(price < 14):\n",
+    "        send_mail()\n",
+    "\n",
+    "    print(\"Title:\", title)\n",
+    "    print(\"Price:\", price)\n",
+    "    print(\"Date:\", today)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "32428036-20f8-425f-b8d5-30c1cc7a10c4",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 76,
+   "id": "00bf0ccf-76ee-459c-8364-654bf0a3bb4c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "                                                Title  Price        Date\n",
+      "0   WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "1   WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "2   WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "3   WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "4   WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "..                                                ...    ...         ...\n",
+      "62  WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "63  WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "64  WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "65  WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "66  WarriorWorld Men’s Printed T-Shirt- Soft & Bre...    384  2026-08-14\n",
+      "\n",
+      "[67 rows x 3 columns]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv(r'C:\\Users\\BHUVANESWAR\\AmazonWebScraperDataset_new.csv')\n",
+    "\n",
+    "print(df)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 79,
+   "id": "fc4e0318-a99a-4638-b09d-3a357ca5632d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# If uou want to try sending yourself an email (just for fun) when a price hits below a certain level you can try it\n",
+    "# out with this script\n",
+    "\n",
+    "def send_mail():\n",
+    "    server = smtplib.SMTP_SSL('smtp.gmail.com',465)\n",
+    "    server.ehlo()\n",
+    "    #server.starttls()\n",
+    "    server.ehlo()\n",
+    "    server.login('bhuvaneshwarvummitti@gmail.com','Bhuvan@2004')\n",
+    "    \n",
+    "    subject = \"The Shirt you want is below 360! Now is your chance to buy!\"\n",
+    "    body = \"bhuvaneshwar, This is the moment we have been waiting for. Now is your chance to pick up the shirt of your dreams. Don't mess it up! Link here: https://www.amazon.com/Funny-Data-Systems-Business-Analyst/dp/B07FNW9FGJ/ref=sr_1_3?dchild=1&keywords=data+analyst+tshirt&qid=1626655184&sr=8-3\"\n",
+    "   \n",
+    "    msg = f\"Subject: {subject}\\n\\n{body}\"\n",
+    "    \n",
+    "    server.sendmail(\n",
+    "        'bhuvaneshwarvummitti@gmail.com',\n",
+    "        msg\n",
+    "     \n",
+    "    )"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b841ce55-f726-41b5-b269-95de1ca1f225",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "8873090d-1f27-48db-8200-3e01e0604629",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "6c0fbce1-1af8-4187-befb-0c773f04a998",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "1b1f3d18-914f-4b81-9d70-cec13eff3c91",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "71d8923a-1e7d-4dfa-803a-a9f22f4eb435",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
